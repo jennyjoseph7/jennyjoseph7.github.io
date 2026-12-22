@@ -22,6 +22,9 @@
   --border: hsl(214, 32%, 91%);
   --input: hsl(214, 32%, 91%);
   --ring: hsl(221, 83%, 53%);
+  --surface: hsl(0, 0%, 100%);
+  --surface-subtle: hsl(210, 40%, 96%);
+  --surface-border: hsl(214, 32%, 91%);
   --radius: 0.75rem;
 }
 
@@ -45,6 +48,9 @@
   --border: hsl(217, 16%, 16%);
   --input: hsl(217, 16%, 16%);
   --ring: hsl(217, 91%, 60%);
+  --surface: hsl(222, 40%, 7%);
+  --surface-subtle: hsl(220, 39%, 5%);
+  --surface-border: hsla(0, 0%, 100%, 0.08);
 }
 
 @layer base {
@@ -52,19 +58,28 @@
     @apply border-border;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
   /* Minimalist High-End Surface Cards */
   .tech-card {
-    @apply bg-white dark:bg-[#0D111A] border border-zinc-200 dark:border-white/[0.08] rounded-2xl transition-all duration-200;
+    @apply bg-card border border-border rounded-2xl transition-[background-color,border-color,color,transform] duration-200;
   }
 
   .tech-card:hover {
@@ -73,11 +88,10 @@
 
   /* Refined High-Density Chip */
   .tech-chip {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.75rem;
     padding: 0.25rem 0.625rem;
     border-radius: 0.5rem;
-    @apply bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-400 transition-all duration-150;
+    @apply bg-muted border border-border text-zinc-700 dark:text-zinc-300 transition-[background-color,border-color,color,transform] duration-150;
   }
 
   .tech-chip:hover {
@@ -85,18 +99,15 @@
   }
 }
 
-@keyframes terminalBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.terminal-cursor {
-  display: inline-block;
-  width: 7px;
-  height: 14px;
-  background-color: #38BDF8;
-  vertical-align: middle;
-  animation: terminalBlink 1s infinite;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 section {

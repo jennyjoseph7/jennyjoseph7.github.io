@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Check, Copy, Send, Linkedin, ExternalLink, MessageCircle, Clock, Sparkles } from "lucide-react";
+import { Mail, MapPin, Check, Copy, Send, Linkedin, ExternalLink, MessageCircle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Contact() {
@@ -59,7 +59,7 @@ export function Contact() {
       label: "Location",
       value: "Bengaluru, Karnataka, India",
       displayValue: "Bengaluru, Karnataka, India",
-      tag: "IST (UTC +5:30) • Remote / Hybrid",
+      tag: "IST (UTC +5:30), Remote or Hybrid",
       actionLabel: "Base Location",
       icon: MapPin,
       accent: {
@@ -92,141 +92,170 @@ export function Contact() {
           </div>
 
           {/* Main Card Container */}
-          <div className="relative">
-            {/* Ambient Background Glow */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/10 via-emerald-500/10 to-purple-500/10 rounded-3xl blur-2xl pointer-events-none opacity-60 dark:opacity-40" />
-
-            <div className="relative bg-white dark:bg-[#0D111A] border border-zinc-200 dark:border-white/[0.08] shadow-sm rounded-2xl overflow-hidden">
-              {/* Header Status Bar */}
-              <div className="px-6 py-4 bg-zinc-50 dark:bg-[#0F1420] border-b border-zinc-200 dark:border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                  </span>
-                  <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    Open to Engineering Opportunities
-                  </span>
-                  <span className="hidden sm:inline-block text-zinc-300 dark:text-zinc-700">•</span>
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                    Applied AI & Full-Stack
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                  <Clock className="h-3.5 w-3.5" />
-                  <span>Response: &lt; 24 hours</span>
-                </div>
+          <div className="bg-card border border-border shadow-sm rounded-2xl overflow-hidden">
+            {/* Header Status Bar */}
+            <div className="px-6 py-4 bg-muted/50 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-xs font-semibold text-foreground">
+                  Open to Engineering Opportunities
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  Applied AI & Full-Stack
+                </span>
               </div>
 
-              {/* Grid of Contact Channel Cards */}
-              <div className="p-6 sm:p-8">
-                <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                  {contactChannels.map((channel) => {
-                    const IconComponent = channel.icon;
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Clock className="h-3.5 w-3.5" />
+                <span>Response: &lt; 24 hours</span>
+              </div>
+            </div>
 
-                    return (
-                      <div
-                        key={channel.id}
-                        className={`group p-4 rounded-xl bg-zinc-50 dark:bg-[#070A10] border border-zinc-200/80 dark:border-white/[0.06] ${channel.accent.hoverBorder} hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 flex flex-col justify-between`}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-2">
-                              <div className={`p-1.5 rounded-lg ${channel.accent.bg} ${channel.accent.text} border ${channel.accent.border}`}>
-                                <IconComponent className="h-4 w-4" />
-                              </div>
-                              <span className="text-xs font-bold text-zinc-900 dark:text-white">
-                                {channel.label}
-                              </span>
+            {/* Flat Grid of Contact Channels */}
+            <div className="divide-y divide-border">
+              <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border">
+                {contactChannels.slice(0, 2).map((channel) => {
+                  const IconComponent = channel.icon;
+
+                  return (
+                    <div
+                      key={channel.id}
+                      className="p-6 flex flex-col justify-between gap-4 hover:bg-muted/30 transition-colors duration-150"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-2">
+                            <div className={`p-1.5 rounded-lg ${channel.accent.bg} ${channel.accent.text} border ${channel.accent.border}`}>
+                              <IconComponent className="h-4 w-4" />
                             </div>
-
-                            <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
-                              {channel.tag}
+                            <span className="text-xs font-bold text-foreground">
+                              {channel.label}
                             </span>
                           </div>
 
-                          <div className="text-xs sm:text-sm font-mono text-zinc-800 dark:text-zinc-200 font-medium mb-3 truncate">
-                            {channel.displayValue}
-                          </div>
+                          <span className="text-[11px] text-muted-foreground">
+                            {channel.tag}
+                          </span>
                         </div>
 
-                        {/* Action Buttons Row */}
-                        <div className="flex items-center justify-between pt-3 border-t border-zinc-200/60 dark:border-white/[0.04]">
-                          {channel.href ? (
-                            <a
-                              href={channel.href}
-                              target={channel.id === "email" ? undefined : "_blank"}
-                              rel={channel.id === "email" ? undefined : "noopener noreferrer"}
-                              className={`inline-flex items-center gap-1 text-xs font-medium ${channel.accent.text} hover:underline`}
-                            >
-                              <span>{channel.actionLabel}</span>
-                              <ExternalLink className="h-3 w-3" />
-                            </a>
-                          ) : (
-                            <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-                              {channel.actionLabel}
-                            </span>
-                          )}
-
-                          <button
-                            onClick={() => handleCopy(channel.id, channel.value)}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-white dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.06] hover:border-zinc-300 dark:hover:border-white/20 transition-all cursor-pointer"
-                            title={`Copy ${channel.label}`}
-                          >
-                            {copiedField === channel.id ? (
-                              <>
-                                <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                                <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-3 w-3" />
-                                <span>Copy</span>
-                              </>
-                            )}
-                          </button>
+                        <div className="text-xs sm:text-sm text-foreground font-medium truncate">
+                          {channel.displayValue}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
 
-                {/* Primary Action Row */}
-                <div className="pt-6 border-t border-zinc-200 dark:border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-                    <Sparkles className="h-4 w-4 text-emerald-500" />
-                    <span>Based in Bengaluru • Available for On-Site, Hybrid, or Remote roles</span>
-                  </div>
+                      <div className="flex items-center justify-between pt-3 border-t border-border">
+                        {channel.href ? (
+                          <a
+                            href={channel.href}
+                            target={channel.id === "email" ? undefined : "_blank"}
+                            rel={channel.id === "email" ? undefined : "noopener noreferrer"}
+                            className={`inline-flex items-center gap-1 text-xs font-medium ${channel.accent.text} hover:underline`}
+                          >
+                            <span>{channel.actionLabel}</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        ) : (
+                          <span className="text-xs text-muted-foreground font-medium">
+                            {channel.actionLabel}
+                          </span>
+                        )}
 
-                  <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-                    <Button
-                      asChild
-                      className="flex-1 sm:flex-initial bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-xs font-semibold rounded-xl px-5 h-10 gap-2 cursor-pointer shadow-md"
-                    >
-                      <a href="mailto:jennyjosephksj7@gmail.com">
-                        <Send className="h-3.5 w-3.5" />
-                        Send Direct Email
-                      </a>
-                    </Button>
-
-                    <Button
-                      variant="outline"
-                      asChild
-                      className="flex-1 sm:flex-initial border-zinc-300 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-xs font-medium rounded-xl px-4 h-10 text-zinc-800 dark:text-zinc-200 shadow-xs"
-                    >
-                      <a
-                        href="https://www.linkedin.com/in/jenny-joseph-k-b6a50a230"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Linkedin className="mr-1.5 h-3.5 w-3.5" />
-                        LinkedIn
-                      </a>
-                    </Button>
-                  </div>
-                </div>
+                        <button
+                          onClick={() => handleCopy(channel.id, channel.value)}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] text-muted-foreground hover:text-foreground bg-background border border-border hover:border-foreground/25 transition-colors cursor-pointer"
+                          title={`Copy ${channel.label}`}
+                        >
+                          {copiedField === channel.id ? (
+                            <>
+                              <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                              <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
+
+              <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border">
+                {contactChannels.slice(2, 4).map((channel) => {
+                  const IconComponent = channel.icon;
+
+                  return (
+                    <div
+                      key={channel.id}
+                      className="p-6 flex flex-col justify-between gap-4 hover:bg-muted/30 transition-colors duration-150"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-2">
+                            <div className={`p-1.5 rounded-lg ${channel.accent.bg} ${channel.accent.text} border ${channel.accent.border}`}>
+                              <IconComponent className="h-4 w-4" />
+                            </div>
+                            <span className="text-xs font-bold text-foreground">
+                              {channel.label}
+                            </span>
+                          </div>
+
+                          <span className="text-[11px] text-muted-foreground">
+                            {channel.tag}
+                          </span>
+                        </div>
+
+                        <div className="text-xs sm:text-sm text-foreground font-medium truncate">
+                          {channel.displayValue}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-3 border-t border-border">
+                        {channel.href ? (
+                          <a
+                            href={channel.href}
+                            target={channel.id === "email" ? undefined : "_blank"}
+                            rel={channel.id === "email" ? undefined : "noopener noreferrer"}
+                            className={`inline-flex items-center gap-1 text-xs font-medium ${channel.accent.text} hover:underline`}
+                          >
+                            <span>{channel.actionLabel}</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        ) : (
+                          <span className="text-xs text-muted-foreground font-medium">
+                            {channel.actionLabel}
+                          </span>
+                        )}
+
+                        <button
+                          onClick={() => handleCopy(channel.id, channel.value)}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] text-muted-foreground hover:text-foreground bg-background border border-border hover:border-foreground/25 transition-colors cursor-pointer"
+                          title={`Copy ${channel.label}`}
+                        >
+                          {copiedField === channel.id ? (
+                            <>
+                              <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                              <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Availability Note */}
+            <div className="px-6 py-4 border-t border-border bg-muted/20 text-center text-xs text-muted-foreground">
+              Based in Bengaluru, available for on-site, hybrid, or remote roles
             </div>
           </div>
         </div>

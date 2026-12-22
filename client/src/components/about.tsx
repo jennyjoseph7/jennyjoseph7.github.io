@@ -19,8 +19,8 @@ export function About() {
             {/* Left: Professional Portrait Image */}
             <div className="lg:col-span-5 flex justify-center order-2 lg:order-1">
               <div className="relative group w-full max-w-sm">
-                <div className="relative rounded-2xl overflow-hidden bg-white dark:bg-[#0D111A] p-2 shadow-xl border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 transition-colors duration-200">
-                  <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-zinc-100 dark:bg-[#070A10] relative">
+                <div className="relative rounded-2xl overflow-hidden bg-card p-2 shadow-xl border border-border hover:border-zinc-300 dark:hover:border-white/20 transition-colors duration-200">
+                  <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-muted relative">
                     <img
                       src="/profile.png"
                       alt="Jenny Joseph K - AI Automation Engineer"
@@ -32,11 +32,8 @@ export function About() {
                     />
                     {/* Clean Location Tag */}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 flex items-center justify-between text-white">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span className="text-xs font-medium text-zinc-100">Bengaluru, India</span>
-                      </div>
-                      <span className="text-xs text-zinc-300 font-mono">DaveAI</span>
+                      <span className="text-xs font-medium text-zinc-100">Bengaluru, India</span>
+                      <span className="text-xs text-zinc-300">DaveAI</span>
                     </div>
                   </div>
                 </div>
@@ -51,28 +48,28 @@ export function About() {
                 </p>
 
                 <p>
-                  My work sits at the intersection of AI and software engineering. I specialize in taking core AI capabilities and architecting the complete system around them from context formulation and prompt logic to structured JSON schemas, validation gates, backend APIs, and intuitive user experiences.
+                  My work sits at the intersection of AI and software engineering. I specialize in taking core AI capabilities and architecting the complete system around them — from context formulation and prompt logic to structured JSON schemas, validation gates, backend APIs, and intuitive user experiences.
                 </p>
 
                 <p>
-                  At DaveAI, my engineering contributions include building generative campaign strategy wizards, multilingual content localization pipelines, WhatsApp Business API template automation, and the <strong className="text-zinc-950 dark:text-white font-semibold">AutoEngage Syncer Suite</strong> - an operations platform built from scratch that automated dual-export merging and transcript validation, cutting lead processing time from 50 minutes to under 5 minutes per 100 leads across 15+ automotive dealer networks.
+                  At DaveAI, my engineering contributions include building generative campaign strategy wizards, multilingual content localization pipelines, WhatsApp Business API template automation, and the <strong className="text-zinc-950 dark:text-white font-semibold">AutoNgage Syncer</strong> - an operations platform built from scratch that automated dual-export merging and transcript validation, cutting lead processing time from 50 minutes to under 5 minutes per 200 leads across 50+ automotive dealer networks.
                 </p>
 
                 <p>
                   I work primarily with <strong className="text-zinc-950 dark:text-white font-semibold">Python, TypeScript, Next.js, React, and REST APIs</strong>, focusing on Applied AI and building reliable full-stack software that delivers genuine operational value.
                 </p>
 
-                <div className="pt-3 border-t border-zinc-200 dark:border-white/[0.06] text-sm text-zinc-600 dark:text-zinc-400 flex items-center gap-2">
-                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.08] font-semibold">
+                <div className="pt-3 border-t border-border text-sm text-muted-foreground flex flex-wrap items-center gap-2">
+                  <span className="text-xs px-2 py-0.5 rounded bg-muted text-foreground border border-border font-semibold">
                     MCA (AI/ML)
                   </span>
-                  <span>Lovely Professional University • Artificial Intelligence & Machine Learning</span>
+                  <span>Lovely Professional University — Artificial Intelligence & Machine Learning</span>
                 </div>
               </div>
 
               {/* Location Badge */}
-              <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 pt-1">
-                <MapPin className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+              <div className="flex items-center gap-2 text-sm text-muted-foreground pt-1">
+                <MapPin className="h-4 w-4" />
                 <span>Bengaluru, Karnataka, India</span>
               </div>
             </div>

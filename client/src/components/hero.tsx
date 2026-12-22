@@ -1,33 +1,7 @@
-import { useState, useEffect } from "react";
-import { ArrowRight, Download, Github, Linkedin, Play, Pause, RefreshCw } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
-  const [activeStep, setActiveStep] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  const terminalLogs = [
-    { type: "cmd", text: "ai-agent --run pipeline --env production" },
-    { type: "info", text: "[08:20:14] Initializing Campaign Objective Engine..." },
-    { type: "success", text: "✓ Grounded seed baseline injected (is_master: true)" },
-    { type: "info", text: "[08:20:15] Running 11-language automotive spec-lock translation..." },
-    { type: "success", text: "✓ Specs locked in EN (ABS, AllGrip, K-Series) • Vernacular localized" },
-    { type: "info", text: "[08:20:16] Validating WhatsApp WABA variables {{1}}, {{2}} & CTA buttons..." },
-    { type: "success", text: "✓ WABA template validated • 0 formatting errors" },
-    { type: "info", text: "[08:20:17] Syncing call transcript disposition classifier (25+ tags)..." },
-    { type: "success", text: "✓ Status: 200 OK • Batch latency: 142ms • System Operational" },
-  ];
-
-  useEffect(() => {
-    if (isPaused) return;
-
-    const interval = setInterval(() => {
-      setActiveStep((prev) => (prev < terminalLogs.length - 1 ? prev + 1 : prev));
-    }, 850);
-
-    return () => clearInterval(interval);
-  }, [isPaused, terminalLogs.length]);
-
   const scrollToSection = (id: string) => {
     const section = document.querySelector(id);
     if (section) {
@@ -35,95 +9,30 @@ export function Hero() {
     }
   };
 
-  const handleResetTerminal = () => {
-    setActiveStep(0);
-  };
-
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden pt-25 pb-25"
+      className="min-h-[78vh] flex items-center justify-center relative pt-28 pb-20"
     >
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="max-w-5xl mx-auto text-center">
-
-          {/* Display Headline */}
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-3.5 leading-tight md:whitespace-nowrap">
-            I BUILD AI SYSTEMS THAT AUTOMATE REAL WORK.
-          </h1>
-
-          {/* Single Concise Supporting Text */}
-          <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-6">
-            AI workflows • Full-stack systems • Data • Automation
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-sm font-medium text-muted-foreground mb-4">
+            Jenny Joseph K — AI/ML Engineer & Full Stack Developer at DaveAI
           </p>
 
-          {/* Terminal Console */}
-          <div className="max-w-3xl sm:max-w-4xl mx-auto rounded-xl overflow-hidden border border-zinc-300 dark:border-white/10 bg-[#0B0F17] text-left transition-all duration-200 mb-8 shadow-2xl">
-            {/* Terminal Header */}
-            <div className="px-4 py-2.5 bg-[#0F1420] border-b border-white/5 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-600 inline-block"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-600 inline-block"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-600 inline-block"></span>
-                <span className="text-xs font-mono text-zinc-400 ml-2 font-medium">
-                  agent-orchestrator.ts — production
-                </span>
-              </div>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-foreground tracking-tight mb-6 leading-[1.1]">
+            I build AI systems that automate real work.
+          </h1>
 
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setIsPaused(!isPaused)}
-                  className="text-zinc-400 hover:text-white text-xs p-1 transition-colors cursor-pointer"
-                  title={isPaused ? "Resume" : "Pause"}
-                >
-                  {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-                </button>
-                <button
-                  onClick={handleResetTerminal}
-                  className="text-zinc-400 hover:text-white text-xs p-1 transition-colors cursor-pointer"
-                  title="Re-run"
-                >
-                  <RefreshCw className="h-3 w-3" />
-                </button>
-              </div>
-            </div>
-
-            {/* Terminal Body */}
-            <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed space-y-1.5 min-h-[265px] bg-[#070A10] text-zinc-300 overflow-x-auto overflow-y-hidden">
-              {terminalLogs.slice(0, activeStep + 1).map((log, idx) => {
-                if (log.type === "cmd") {
-                  return (
-                    <div key={idx} className="text-blue-400 flex items-center gap-1.5 font-semibold pb-1">
-                      <span>$</span>
-                      <span>{log.text}</span>
-                    </div>
-                  );
-                }
-                if (log.type === "success") {
-                  return (
-                    <div key={idx} className="text-emerald-400 flex items-center gap-1.5 pl-2">
-                      <span>{log.text}</span>
-                    </div>
-                  );
-                }
-                return (
-                  <div key={idx} className="text-zinc-400 pl-2">
-                    {log.text}
-                  </div>
-                );
-              })}
-
-              {activeStep < terminalLogs.length - 1 && (
-                <div className="inline-block terminal-cursor"></div>
-              )}
-            </div>
-          </div>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-9">
+            Architecting multi-agent workflows, multilingual NLP pipelines, WhatsApp Business API automation, and production operations platforms used daily across 50+ automotive dealer networks.
+          </p>
 
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
             <Button
               onClick={() => scrollToSection("#work")}
-              className="w-full sm:w-auto bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 px-6 h-11 rounded-xl font-semibold transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer text-sm shadow-md"
+              className="w-full sm:w-auto bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 px-6 h-11 rounded-xl font-semibold transition-[background-color,border-color,color] duration-150 flex items-center justify-center gap-2 cursor-pointer text-sm shadow-sm"
             >
               View My Work
               <ArrowRight className="h-4 w-4" />
@@ -131,7 +40,7 @@ export function Hero() {
 
             <Button
               variant="outline"
-              className="w-full sm:w-auto px-5 h-11 rounded-xl font-medium transition-all duration-150 border-zinc-300 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-sm text-zinc-800 dark:text-zinc-200 shadow-sm"
+              className="w-full sm:w-auto px-5 h-11 rounded-xl font-medium transition-[background-color,border-color,color] duration-150 border-border bg-card hover:bg-muted text-sm text-foreground shadow-sm"
               asChild
             >
               <a
@@ -140,7 +49,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Download className="mr-2 h-4 w-4 text-zinc-500" />
+                <Download className="mr-2 h-4 w-4 text-muted-foreground" />
                 Resume (PDF)
               </a>
             </Button>
@@ -149,7 +58,7 @@ export function Hero() {
               <Button
                 variant="outline"
                 asChild
-                className="px-3.5 h-11 rounded-xl border-zinc-300 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 shadow-sm"
+                className="px-3.5 h-11 rounded-xl border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground shadow-sm transition-[background-color,border-color,color] duration-150"
               >
                 <a
                   href="https://github.com/jennyjoseph7"
@@ -164,7 +73,7 @@ export function Hero() {
               <Button
                 variant="outline"
                 asChild
-                className="px-3.5 h-11 rounded-xl border-zinc-300 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 shadow-sm"
+                className="px-3.5 h-11 rounded-xl border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground shadow-sm transition-[background-color,border-color,color] duration-150"
               >
                 <a
                   href="https://www.linkedin.com/in/jenny-joseph-k-b6a50a230"

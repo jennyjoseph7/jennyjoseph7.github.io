@@ -270,10 +270,10 @@ export function Certifications() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-[background-color,border-color,color] duration-150 cursor-pointer flex items-center gap-1.5 ${
                     activeCategory === cat.id
                       ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-xs"
-                      : "bg-white dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20"
+                      : "bg-card text-muted-foreground border border-border hover:border-foreground/25"
                   }`}
                 >
                   <span>{cat.label}</span>
@@ -309,23 +309,20 @@ export function Certifications() {
               return (
                 <div
                   key={index}
-                  className={`group bg-white dark:bg-[#0D111A] p-5 rounded-2xl border border-zinc-200 dark:border-white/[0.08] ${cert.accent.hoverBorder} hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden`}
+                  className={`group bg-card p-5 rounded-2xl border border-border ${cert.accent.hoverBorder} hover:shadow-md transition-[border-color,box-shadow] duration-200 flex flex-col justify-between`}
                 >
-                  {/* Subtle Accent Glow Corner */}
-                  <div className={`absolute top-0 right-0 w-24 h-24 ${cert.accent.bg} rounded-full blur-2xl pointer-events-none opacity-40 group-hover:opacity-80 transition-opacity`} />
-
                   <div>
                     {/* Top Row: Code Pill & Verified Status */}
                     <div className="flex items-center justify-between mb-3.5">
-                      <span className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded ${cert.accent.bg} ${cert.accent.text} border ${cert.accent.border}`}>
+                      <span className={`text-[11px] font-medium px-2 py-0.5 rounded ${cert.accent.bg} ${cert.accent.text} border ${cert.accent.border}`}>
                         {cert.code}
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/[0.08] px-2 py-0.5 rounded-full border border-emerald-500/20 font-medium">
-                          <CheckCircle2 className="h-2.5 w-2.5" />
+                        <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/[0.08] px-2 py-0.5 rounded-full border border-emerald-500/20 font-medium">
+                          <CheckCircle2 className="h-3 w-3" />
                           <span>Verified</span>
                         </span>
-                        <span className="text-[11px] font-mono text-zinc-400">
+                        <span className="text-[11px] text-muted-foreground">
                           {cert.date}
                         </span>
                       </div>
@@ -337,10 +334,10 @@ export function Certifications() {
                         <IconComponent className="h-4 w-4" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-zinc-900 dark:text-white leading-snug group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
+                        <h3 className="text-sm font-bold text-foreground leading-snug">
                           {cert.title}
                         </h3>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium mt-0.5">
+                        <p className="text-xs text-muted-foreground font-medium mt-0.5">
                           {cert.provider}
                         </p>
                       </div>
@@ -348,12 +345,12 @@ export function Certifications() {
                   </div>
 
                   {/* Bottom: Skill Chips */}
-                  <div className="pt-3 border-t border-zinc-100 dark:border-white/[0.06] mt-3">
+                  <div className="pt-3 border-t border-border mt-3">
                     <div className="flex flex-wrap gap-1.5">
                       {cert.skills.map((skill, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-white/[0.04]"
+                          className="text-[11px] px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border"
                         >
                           {skill}
                         </span>
@@ -366,7 +363,7 @@ export function Certifications() {
           </div>
 
           {filteredCerts.length === 0 && (
-            <div className="text-center py-12 text-zinc-500 text-sm font-mono">
+            <div className="text-center py-12 text-muted-foreground text-sm">
               No certifications found matching "{searchQuery}".
             </div>
           )}

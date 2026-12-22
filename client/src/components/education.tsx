@@ -1,4 +1,4 @@
-import { GraduationCap, Calendar, MapPin, Award, BookOpen, CheckCircle2 } from "lucide-react";
+import { GraduationCap, Calendar, MapPin, BookOpen, CheckCircle2 } from "lucide-react";
 
 export function Education() {
   const education = [
@@ -70,25 +70,22 @@ export function Education() {
             {education.map((edu, index) => (
               <div
                 key={index}
-                className={`group bg-white dark:bg-[#0D111A] p-6 sm:p-7 rounded-2xl border border-zinc-200 dark:border-white/[0.08] ${edu.accent.hoverBorder} hover:-translate-y-1 hover:shadow-lg transition-all duration-200 flex flex-col justify-between relative overflow-hidden`}
+                className={`group bg-card p-6 sm:p-7 rounded-2xl border border-border ${edu.accent.hoverBorder} hover:shadow-md transition-[border-color,box-shadow] duration-200 flex flex-col justify-between`}
               >
-                {/* Subtle Ambient Corner Glow */}
-                <div className={`absolute top-0 right-0 w-32 h-32 ${edu.accent.bg} rounded-full blur-2xl pointer-events-none opacity-40 group-hover:opacity-80 transition-opacity`} />
-
                 <div>
                   {/* Top Bar: Code Pill, Level Badge & Status */}
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
-                      <span className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full ${edu.accent.bg} ${edu.accent.text} border ${edu.accent.border}`}>
+                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${edu.accent.bg} ${edu.accent.text} border ${edu.accent.border}`}>
                         {edu.level}
                       </span>
-                      <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 border border-zinc-200/80 dark:border-white/[0.06] bg-zinc-50 dark:bg-white/[0.02] px-2 py-0.5 rounded-full">
+                      <span className="text-[11px] text-muted-foreground border border-border bg-muted px-2 py-0.5 rounded-full">
                         {edu.code}
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/[0.08] px-2 py-0.5 rounded-full border border-emerald-500/20 font-medium">
-                      <CheckCircle2 className="h-2.5 w-2.5" />
+                    <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 dark:bg-emerald-500/[0.08] px-2 py-0.5 rounded-full border border-emerald-500/20 font-medium">
+                      <CheckCircle2 className="h-3 w-3" />
                       <span>{edu.status}</span>
                     </span>
                   </div>
@@ -99,7 +96,7 @@ export function Education() {
                       <GraduationCap className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white leading-snug group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug">
                         {edu.degree}
                       </h3>
                       <p className={`text-xs font-semibold ${edu.accent.text} mt-0.5`}>
@@ -110,12 +107,12 @@ export function Education() {
 
                   {/* Institution & Location */}
                   <div className="space-y-1.5 mb-5 pl-1">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
-                      <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
+                    <div className="flex items-center gap-2 text-xs font-semibold text-foreground/90">
+                      <BookOpen className="h-3.5 w-3.5 text-muted-foreground" />
                       <span>{edu.institution}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                      <MapPin className="h-3.5 w-3.5 text-zinc-400" />
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
                       <span>{edu.location}</span>
                     </div>
                   </div>
@@ -124,15 +121,15 @@ export function Education() {
                 {/* Bottom Section: Coursework & Timeline */}
                 <div>
                   {/* Foundational Coursework Chips */}
-                  <div className="pt-4 border-t border-zinc-100 dark:border-white/[0.06] mb-3">
-                    <div className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 mb-2 font-semibold">
-                      Key Core Modules
+                  <div className="pt-4 border-t border-border mb-3">
+                    <div className="text-xs text-muted-foreground mb-2 font-medium">
+                      Key core modules
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {edu.coursework.map((course, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-white/[0.04]"
+                          className="text-[11px] px-2 py-0.5 rounded-md bg-muted text-foreground/80 border border-border"
                         >
                           {course}
                         </span>
@@ -141,9 +138,9 @@ export function Education() {
                   </div>
 
                   {/* Timeline Badge */}
-                  <div className="pt-3 border-t border-zinc-100 dark:border-white/[0.06] flex items-center justify-between text-xs font-mono text-zinc-500">
+                  <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+                      <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                       {edu.period}
                     </span>
                   </div>

@@ -5,23 +5,23 @@ export function Skills() {
   const [activeDomain, setActiveDomain] = useState<string>("all");
 
   const domains = [
-    { id: "all", label: "ALL TECH" },
-    { id: "ai", label: "AI & AGENTS" },
-    { id: "fullstack", label: "FULL STACK" },
-    { id: "backend", label: "DATA & BACKEND" },
-    { id: "devops", label: "DEVOPS & TOOLS" },
-    { id: "integrations", label: "INTEGRATIONS" },
+    { id: "all", label: "All tech" },
+    { id: "ai", label: "AI & Agents" },
+    { id: "fullstack", label: "Full stack" },
+    { id: "backend", label: "Data & backend" },
+    { id: "devops", label: "DevOps & tools" },
+    { id: "integrations", label: "Integrations" },
   ];
 
   const skillMatrix = [
     // AI & Agents
-    { name: "Gemini 3.5 Flash", category: "ai", role: "LLM Reasoning & Extraction" },
-    { name: "Azure GPT-4o", category: "ai", role: "Multi-modal Evaluation" },
-    { name: "Structured JSON Schemas", category: "ai", role: "Deterministic Output Locking" },
-    { name: "Prompt Hardening", category: "ai", role: "Zero-Hallucination Guardrails" },
-    { name: "AI Agents", category: "ai", role: "Multi-Step Workflow Orchestration" },
-    { name: "Intent Classification", category: "ai", role: "25+ Disposition Taxonomy" },
-    { name: "Emotion Intelligence & NLP", category: "ai", role: "Dense Linguistic Processing" },
+    { name: "LLM Orchestration", category: "ai", role: "Multi-model reasoning & extraction" },
+    { name: "AI Agent Workflows", category: "ai", role: "Multi-step task automation" },
+    { name: "Prompt Engineering & Eval", category: "ai", role: "Guardrails & regression harnesses" },
+    { name: "Structured Outputs", category: "ai", role: "JSON Schema enforcement" },
+    { name: "Multilingual NLP", category: "ai", role: "Localized translation pipelines" },
+    { name: "Intent Classification", category: "ai", role: "25+ disposition taxonomy" },
+    { name: "Sentiment & Transcript Analysis", category: "ai", role: "Unstructured call intelligence" },
     
     // Full Stack
     { name: "Python", category: "fullstack", role: "Core Systems & AI Pipelines" },
@@ -35,6 +35,7 @@ export function Skills() {
     // Data & Backend
     { name: "PostgreSQL", category: "backend", role: "Relational Data Modeling" },
     { name: "Dealership DMS ETL", category: "backend", role: "Custom Schema Normalization" },
+    { name: "CSV / XLSX Data Pipelines", category: "backend", role: "Batch parsing & multilingual exports" },
     { name: "JSZip & ArrayBuffers", category: "backend", role: "Client-Side Binary & Audio Packaging" },
     { name: "MySQL", category: "backend", role: "E-Commerce & Auth Persistence" },
     { name: "Drizzle ORM", category: "backend", role: "Type-Safe Schema Migrations" },
@@ -50,6 +51,7 @@ export function Skills() {
     // Integrations
     { name: "Meta WhatsApp WABA API", category: "integrations", role: "Multi-Channel Communication" },
     { name: "LeadSquared CRM API", category: "integrations", role: "Lead Progression Webhooks" },
+    { name: "CRM Sync Workers", category: "integrations", role: "Google Docs & CRM connectors" },
     { name: "REST API Route Proxies", category: "integrations", role: "Multi-Tenant Request Isolation" },
     { name: "Cookie-Based RBAC", category: "integrations", role: "Multi-Account Session Switching" },
   ];
@@ -77,10 +79,10 @@ export function Skills() {
                 <button
                   key={dom.id}
                   onClick={() => setActiveDomain(dom.id)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-mono font-medium transition-all cursor-pointer ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-[background-color,border-color,color] cursor-pointer ${
                     activeDomain === dom.id
-                      ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border border-zinc-900 dark:border-white font-semibold shadow-xs"
-                      : "border border-zinc-300 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.04]"
+                      ? "bg-foreground text-background border border-foreground font-semibold shadow-xs"
+                      : "border border-border text-muted-foreground hover:text-foreground hover:bg-muted/60"
                   }`}
                 >
                   {dom.label}
@@ -90,16 +92,13 @@ export function Skills() {
           </div>
 
           {/* Clean High-End Matrix Box */}
-          <div className="bg-white dark:bg-[#0D111A] rounded-2xl border border-zinc-200 dark:border-white/[0.08] p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center justify-between pb-5 border-b border-zinc-100 dark:border-white/[0.06] mb-6">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                <span className="font-mono text-xs text-zinc-800 dark:text-zinc-300 uppercase font-semibold">
-                  DOMAIN: {activeDomain.toUpperCase()}
-                </span>
-              </div>
-              <span className="font-mono text-xs text-zinc-500">
-                {filteredSkills.length} Technologies Indexed
+          <div className="bg-card rounded-2xl border border-border p-6 sm:p-8 shadow-sm">
+            <div className="flex items-center justify-between pb-5 border-b border-border mb-6">
+              <span className="text-xs text-foreground font-semibold">
+                {domains.find((d) => d.id === activeDomain)?.label ?? "All tech"}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {filteredSkills.length} technologies indexed
               </span>
             </div>
 
@@ -116,18 +115,18 @@ export function Skills() {
             </div>
 
             {/* Architectural Role Breakdown */}
-            <div className="pt-6 border-t border-zinc-100 dark:border-white/[0.06]">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3.5 font-semibold">
-                Production System Usage
+            <div className="pt-6 border-t border-border">
+              <h4 className="text-xs font-semibold text-muted-foreground mb-3.5">
+                Production system usage
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {filteredSkills.slice(0, 6).map((skill, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-zinc-50 dark:bg-[#070A10] border border-zinc-200 dark:border-white/[0.06] flex items-center justify-between text-xs font-mono"
+                    className="p-3.5 rounded-xl bg-muted/40 flex flex-col gap-1 text-xs"
                   >
-                    <span className="text-zinc-900 dark:text-white font-medium">{skill.name}</span>
-                    <span className="text-zinc-500 dark:text-zinc-400 text-[11px] truncate ml-2">
+                    <span className="text-foreground font-semibold">{skill.name}</span>
+                    <span className="text-muted-foreground text-[11px] leading-snug">
                       {skill.role}
                     </span>
                   </div>

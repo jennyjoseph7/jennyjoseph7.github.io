@@ -7,101 +7,99 @@ export function Experience() {
   const daveSystems = [
     {
       id: "campaign-wizard",
-      title: "Generative Campaign Configuration Engine & Seed Baseline",
+      title: "Campaign Generator & Fast Trigger",
       tabLabel: "Campaign Engine",
       icon: Sparkles,
-      metricBadge: "11-Step Wizard // 180ms Latency // 3 Campaign Families",
-      problem: "Manual campaign drafting across 3 core automotive campaign families (Pre-Sales, Post-Sales, Dealership Events) was prone to prompt errors, broken variable mappings, and inconsistent conversational parameters.",
+      metricBadge: "Pre-Sales & Post-Sales — CSV Triggers",
+      problem: "Setting up automotive campaigns manually across Pre-Sales and Post-Sales took days and led to broken fields, overwritten dealership IDs, and malformed CSV lead uploads.",
       architecture: [
-        "11-step generative configuration wizard with grounded seed objective baseline injection (seedBaseline).",
-        "Dynamic vehicle model spec resolution with real-time live preview rendering and English spec overrides.",
-        "Deterministic JSON schema output validation enforcing strict type safety and eliminating LLM hallucinations.",
+        "Seed-based objective builder with master-seed restoration, cascading deletions, runtime field sync, single-field AI refinement, and client-recommendation prompt drafting.",
+        "Dynamic OEM, brand, model, and year specs (including mileage and service-due attributes) plus a live voice test-call button inside the generator.",
+        "Hardened CSV lead trigger (fast_trigger) preserving raw date strings, prioritizing name/phone mapping, protecting dealership_id from extraRaw overrides, and dropping empty/NBSP columns.",
       ],
-      built: "Architected an end-to-end 11-step configuration wizard with grounded seed prompt injection, dynamic model spec resolution, and real-time live preview rendering.",
-      impact: "Accelerated campaign configuration from hours to under 2 minutes with 100% deterministic parameter enforcement across voice AI outbound agents and WhatsApp flows.",
-      tech: ["Next.js App Router", "TypeScript", "React 19", "Gemini 3.5 Flash", "PostgreSQL", "Tailwind CSS"],
+      built: "Built the Pre-/Post-Sales campaign generator with seed-based prompting, OEM/model attributes, voice test calls, and hardened CSV lead triggers.",
+      impact: "Cut campaign setup from days to minutes while preventing common CSV upload and dealership-scoping bugs.",
+      tech: ["Next.js", "TypeScript", "React", "Python", "PostgreSQL", "Tailwind CSS"],
     },
     {
       id: "multilingual-ai",
-      title: "Multilingual Spec-Lock Translation & Localization Engine",
+      title: "Parallel Multi-Language Translation",
       tabLabel: "Multilingual AI",
       icon: Bot,
-      metricBadge: "11 Regional Indian Languages // 100% Spec Retention",
-      problem: "Standard generative translation into Indian regional languages corrupted critical English technical vehicle specifications (e.g. AllGrip, ABS, K15C DualJet Engine, i-VTEC, Airbags), rendering dealer promotions inaccurate.",
+      metricBadge: "10+ Indian Scripts — Batched Polling",
+      problem: "Translating campaigns across regional Indian languages was slow, sent too many polling requests (causing CORS floods), translated empty fields unnecessarily, and broke regional characters in CSV exports.",
       architecture: [
-        "Formulated a localized Python translation pipeline using Gemini 3.1 Flash Lite with async worker registries.",
-        "Engineered strict field-level override rules (spec-lock) that retain technical automotive specs, model trims, and pricing strictly in English while translating conversational copy into 11 regional Indian languages.",
-        "Integrated deterministic error fallbacks and validation gates for dialect edge cases and regional phrasing variations.",
+        "Parallelized multi-language translation pipeline using target-script prompts while skipping empty objective fields.",
+        "Batched translation status polling to eliminate CORS request floods, with retry error banners and scoped Indic fonts.",
+        "Paginated language-variant deletion, doc_data language sync, active-language defaults, and internationalized CSV transcript exports.",
       ],
-      built: "Formulated a localized translation pipeline in Python using Gemini 3.1 Flash Lite with strict field override rules that retain technical specs in English while translating conversational copy into 11 regional Indian languages.",
-      impact: "Delivered 100% technical spec retention across 11 languages with zero translation hallucinations, enabling rapid multi-state regional dealership rollouts.",
-      tech: ["Python 3.10", "Gemini 3.1 Flash Lite", "Async Task Registries", "FastAPI", "PostgreSQL"],
+      built: "Parallelized multi-language campaign translation with batched status polling, paginated variant cleanup, and regional-language CSV export support.",
+      impact: "Faster translation across 10+ Indian scripts without polling floods or garbled regional characters in exported sheets.",
+      tech: ["Python", "Next.js", "TypeScript", "Multilingual NLP", "Async Workers", "PostgreSQL"],
     },
     {
       id: "waba-automation",
-      title: "Meta WhatsApp Business API (WABA) Template Automation Suite",
+      title: "WhatsApp (WABA) Template Manager",
       tabLabel: "WhatsApp Suite",
       icon: MessageSquare,
-      metricBadge: "Meta WABA APIs // Multi-Provider (Airtel & RML)",
-      problem: "Manual WABA template creation suffered from high rejection rates due to formatting mistakes, invalid variable placeholder tokens ({{1}}, {{2}}), category mismatches, and disparate provider credential flows.",
+      metricBadge: "Airtel & RML — 20MB Media",
+      problem: "Creating WhatsApp templates by hand caused formatting rejections, media/header conflicts, accidental edits without limits, and exposed template pages to dealerships without WhatsApp credentials.",
       architecture: [
-        "Built interactive template creation and auto-generation modals with live variable token insertion and CTA button builders.",
-        "Implemented category mapping (MARKETING for pre-sales vs UTILITY for post-sales) and real-time boundary validation against Meta compliance rules.",
-        "Unified multi-provider auto-submission across Airtel (API Token / WABA ID) and RML (Session Auth) into a single credential workflow.",
+        "Manual and auto-generated template builders supporting 20MB media headers, CTA/quick-reply validation, mixed button types, and uncropped live phone preview.",
+        "Credential-gated access (only dealerships with whatsapp_chat credentials), dealership channel sync, and bulk submission for Airtel and RML.",
+        "Template edit limits and cooldowns, JSONB timestamp persistence sorted by recent activity, substring search, and delete-task wiring.",
       ],
-      built: "Built comprehensive template creation and auto-generation modals with live variable token insertion, boundary validators, CTA builders, and automated remote provider submission.",
-      impact: "Reduced Meta template rejection rates by over 90% and automated multi-channel batch dispatch for active campaigns.",
-      tech: ["React 19", "TypeScript", "Meta WABA APIs", "Python Flask", "RESTful Proxies"],
+      built: "Built credential-gated WhatsApp template management with 20MB media headers, validation rules, live preview, edit cooldowns, and activity sorting.",
+      impact: "Fewer Meta formatting rejections, safer template editing with cooldowns, and smoother multi-provider submission.",
+      tech: ["React", "TypeScript", "Meta WABA API", "PostgreSQL JSONB", "Python Flask"],
     },
     {
       id: "syncer-suite",
-      title: "AutoEngage Syncer Operations & Telemetry Suite (Built from Scratch)",
-      tabLabel: "Syncer Suite",
+      title: "AutoNgage Syncer — Lead Operations Hub v3.0",
+      tabLabel: "AutoNgage Syncer",
       icon: Layers,
-      metricBadge: "10x Speedup (45-50m ➔ 4-5m) // 15+ Dealerships // Live in Prod",
-      problem: "AutoEngage AI calls produced 2 separate exports (Audience/Leads + Sessions transcripts). Business Analysts had to manually listen to every audio recording, edit dispositions by hand, merge columns across spreadsheets, and build Zoho Master Sheets row-by-row — taking 45–50 minutes per 100 leads.",
+      metricBadge: "6 Live Tools — 45–50m ➔ 4–5m",
+      problem: "AutoEngage exported separate lead and session files, forcing BAs to manually verify transcripts, fix dispositions, reformat dealer sheets, and build client/billing reports (45–50 mins per 200 leads).",
       architecture: [
-        "Pre & Post-Sales Sync: Ingests dual exports, runs batch LLM transcript validation across 25+ disposition taxonomy categories, and auto-generates completed Zoho Master Sheets with zero manual audio listening.",
-        "Data Formatter: Normalizes messy client lead files with arbitrary column names into AutoEngage standard upload schemas with custom batch sizing in 4–5 minutes (down from 15–20 minutes).",
-        "Re-Attempt Dialer Optimizer: Multi-day phone deduplication engine ranking latest call outcomes, filtering terminal states (DND, converted, wrong number), and exporting 100-batch callback queues (AE_LEADS_PER_BATCH = 100).",
-        "Recording Renamer & JSZip: Parallel audio downloader resolving remote links, auto-formatting filenames with customer phone + call date, and bundling downloadable .zip archives via JSZip.",
-        "Call Analysis & Executive BI: 1-click formatted WhatsApp & email report generator for Dealership GMs, plus qualitative BI with competitor 'How We Win' playbooks and 3rd-party garage leakage detection.",
+        "Pre-Sales & Post-Sales Sync: Concurrent AI validation batches with monotonic progress, inline counts, 2-retry summary verification, multilingual decoding, aligned dates/dedupe, and per-row ordinal call-attempt tracking.",
+        "Unlimited-Batch Formatter: Removed the 500-row cap with auto-detect mode, multi-sheet/insurance/due-date splitting, phone normalization, and dealer templates (Anant Cars, Zedex, Amrit Honda, Sky Automobiles).",
+        "Credit Report, Keerthi Report & Vehicle Launches: Direct billing API credit decks (editorial PPTX + raw debits), 4-sheet client report with WhatsApp summary copy, and a GitHub Actions-refreshed vehicle launches scraper.",
       ],
-      built: "Architected and built a 7-tool operational data suite from scratch (Syncer Suite / Mastersheetupdater) that automates dual-export merging, LLM transcript validation, DMS ETL formatting, dialer deduplication, and audio packaging.",
-      impact: "Reduced lead processing time from 45–50 minutes down to 4–5 minutes per 100 leads (10x speedup); deployed live in production and used daily by all DaveAI Business Analysts across 15+ automotive dealer networks.",
-      tech: ["Next.js App Router", "TypeScript", "JSZip", "XLSX ArrayBuffers", "Zoho CRM APIs", "FastAPI"],
+      built: "Built the 6-tool Lead Operations Hub v3.0 (Mastersheetupdater) covering Pre-/Post-Sales Sync, Formatter, Credit Report, Keerthi Report, and Vehicle Launches.",
+      impact: "Cut lead processing from 45–50 mins to 4–5 mins per 200 leads (10x speedup), improved disposition accuracy with retry verification and a test suite, and supports 50+ dealer networks.",
+      tech: ["Next.js", "TypeScript", "LLM Batch Engine", "XLSX", "PPTX", "GitHub Actions"],
     },
     {
       id: "call-analytics",
-      title: "Speech Transcript Classification & Garage Churn Intelligence",
+      title: "Transcript Analysis & Dealership KPIs",
       tabLabel: "Call Analytics",
       icon: LineChart,
-      metricBadge: "25+ Taxonomy Intents // Competitor Counter-Pitching",
-      problem: "Dealerships processed thousands of unstructured phone audio logs without automated intent classification, lost-deal competitor analysis, or after-sales service churn visibility.",
+      metricBadge: "Lead Dedupe — Filter-Persistent KPIs",
+      problem: "Dealership KPI pages lost selected filters during navigation, lacked a Web Chat channel filter, and exported session CSVs without full conversation history or clear deduplicated leads.",
       architecture: [
-        "Built an executive qualitative BI engine and batch LLM processor classifying transcripts across 25+ disposition taxonomy categories.",
-        "Built service churn detectors identifying lost-to-third-party garage defections and insurance renewal drop-offs.",
-        "Synthesized competitor intelligence with mandatory 'How We Win' counter-pitch logic (rival offer -> counter-pitch -> win-back strategy).",
+        "Multilingual transcript decoding, generic hot/warm lead capture, and smart deduplication with person name display.",
+        "Preserved sales stage and channel filters across dealership summary KPI navigation, and added the Web Chat channel filter.",
+        "Added conversation History columns and regional-script support to dealership summary CSV exports.",
       ],
-      built: "Developed batch transcript processing pipelines classifying call recordings across 25+ disposition categories, detecting service leakage, and synthesizing competitor intelligence without synthetic data.",
-      impact: "Transformed raw phone audio logs into structured revenue recovery data, uncovering high-value service leakage and giving dealership managers actionable retention insights.",
-      tech: ["Next.js", "TypeScript", "LLM Batch Engine", "Regex Taxonomy", "Chart.js", "BI Analytics"],
+      built: "Added transcript decoding, lead deduplication, Web Chat & filter-preserving KPI navigation, and full-history regional CSV exports.",
+      impact: "Cleaner follow-up lead lists and accurate, shareable KPI exports for dealership teams without losing filter context.",
+      tech: ["Next.js", "TypeScript", "Python", "CSV / XLSX", "REST APIs"],
     },
     {
       id: "rbac-context",
-      title: "Dual-Context Multi-Tenant RBAC & Session Isolation",
-      tabLabel: "RBAC & Tooling",
+      title: "Role-Based Auth, API Proxies & Workers",
+      tabLabel: "Auth & Backend",
       icon: ShieldCheck,
-      metricBadge: "Cookie-Isolated RBAC // 1-Click Multi-Account Switch",
-      problem: "Multi-brand dealership operators and internal DaveAI business analysts suffered frequent session collisions and high re-login overhead when switching between different dealership accounts and showroom regions.",
+      metricBadge: "4 Core / 2 Agent Threads — CRM Sync",
+      problem: "The campaign generator needed proper data_admin gating, Next.js proxies hit Origin and redirect-loop issues, and queued status webhooks / request hooks slowed down backend responses.",
       architecture: [
-        "Engineered dual-context RBAC in React context with cookie-isolated session tokens and automated auth header injection (authenticatedFetch).",
-        "Implemented passwordless 1-click account switching across dozens of dealership profiles with zero token bleed.",
-        "Built resilient API route proxies isolating multi-tenant requests and preventing cross-account data leaks.",
+        "Enforced data_admin and human_agent login gating, plus Next.js /backend-api and /syncer-api proxy routes forwarding Origin headers with redirect-loop fixes and throttled session checks.",
+        "Moved prewarm_narrative_cache to the core worker (removing the after_request hook), optimized get_session_data SQL, handled post_contact_status webhooks directly as a function, and scaled threads (core: 4, agent: 2).",
+        "Fixed and optimized crm_worker.py and the Google Docs CRM connector in the crm_integration repo.",
       ],
-      built: "Engineered dual-context RBAC in React context with cookie isolation and password-less 1-click dealership switching.",
-      impact: "Allowed enterprise operators to manage dozens of dealer accounts seamlessly with zero session collisions.",
-      tech: ["React Context", "Cookie Isolation", "RBAC", "Next.js API Proxies", "Session Security"],
+      built: "Hardened role-based auth and Next.js API proxies, optimized backend SQL/webhooks/worker threads, and improved Google Docs CRM sync workers.",
+      impact: "Stopped dev proxy redirect loops and excessive session checks, improved backend worker throughput, and stabilized CRM syncing.",
+      tech: ["Next.js Proxies", "Python", "SQL", "Async Workers", "Google Docs CRM"],
     },
   ];
 
@@ -123,35 +121,34 @@ export function Experience() {
           </div>
 
           {/* Primary Experience: DaveAI */}
-          <div className="bg-white dark:bg-[#0D111A] rounded-2xl border border-zinc-200 dark:border-white/[0.08] p-6 sm:p-8 mb-8 shadow-sm">
+          <div className="bg-card rounded-2xl border border-border p-6 sm:p-8 mb-8 shadow-sm">
             {/* DaveAI Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-100 dark:border-white/[0.06]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
               <div className="flex items-start gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-white/[0.05] border border-zinc-200 dark:border-white/10 flex items-center justify-center font-mono font-bold text-zinc-900 dark:text-white text-base shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-muted border border-border flex items-center justify-center font-bold text-foreground text-base shrink-0">
                   D
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <h3 className="text-xl font-bold text-zinc-900 dark:text-white tracking-tight">
+                    <h3 className="text-xl font-bold text-foreground tracking-tight">
                       DaveAI
                     </h3>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-mono font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                      Active Role
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-[11px] font-medium">
+                      Active role
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-300">
-                    AI/ML Engineer & Full Stack Developer
+                  <p className="text-xs sm:text-sm font-medium text-muted-foreground">
+                    AI/ML Engineer &amp; Full Stack Developer
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:items-end text-xs font-mono text-zinc-500 dark:text-zinc-400 gap-1 self-start sm:self-auto">
-                <span className="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-                  <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+              <div className="flex flex-col sm:items-end text-xs text-muted-foreground gap-1 self-start sm:self-auto">
+                <span className="flex items-center gap-1.5 text-foreground/85">
+                  <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                   Feb 2026 – Present
                 </span>
-                <span className="flex items-center gap-1.5 text-zinc-500">
+                <span className="flex items-center gap-1.5 text-muted-foreground">
                   <MapPin className="h-3.5 w-3.5" />
                   Bengaluru, Karnataka, India
                 </span>
@@ -161,68 +158,68 @@ export function Experience() {
             {/* Sub-System Tabs */}
             <div className="pt-6">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold">
-                  Core Engineering Modules Built
+                <span className="text-xs text-muted-foreground font-semibold">
+                  Core engineering modules built
                 </span>
-                <span className="text-[11px] font-mono text-zinc-400">
+                <span className="text-[11px] text-muted-foreground">
                   {activeDaveTab + 1} of {daveSystems.length}
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6">
                 {daveSystems.map((sys, idx) => (
                   <button
                     key={sys.id}
                     onClick={() => setActiveDaveTab(idx)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all cursor-pointer flex items-center gap-2 ${
+                    className={`px-2.5 py-2 rounded-xl text-[11px] font-medium transition-[background-color,border-color,color] cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
                       activeDaveTab === idx
-                        ? "bg-zinc-900 text-white dark:bg-white/10 dark:text-white border border-zinc-900 dark:border-white/20 shadow-xs"
-                        : "bg-zinc-100 dark:bg-[#070A10] border border-zinc-200 dark:border-white/[0.06] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/15"
+                        ? "bg-foreground text-background border border-foreground shadow-xs"
+                        : "bg-muted/40 border border-border text-muted-foreground hover:text-foreground hover:border-foreground/20"
                     }`}
                   >
-                    <span className="text-zinc-400 dark:text-zinc-500">0{idx + 1}.</span>
-                    <span>{sys.tabLabel}</span>
+                    <span className="opacity-60">0{idx + 1}.</span>
+                    <span className="truncate">{sys.tabLabel}</span>
                   </button>
                 ))}
               </div>
 
-              {/* Active System Breakdown Card */}
-              <div className="bg-zinc-50 dark:bg-[#070A10] rounded-xl border border-zinc-200 dark:border-white/[0.06] p-6 space-y-5">
+              {/* Active System Breakdown */}
+              <div className="border-t border-border pt-6 space-y-5">
                 {/* Header with Title & Metric Badge */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-200 dark:border-white/[0.06]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-zinc-200 dark:bg-white/[0.05] border border-zinc-300 dark:border-white/10 flex items-center justify-center text-zinc-900 dark:text-zinc-300 shrink-0">
-                      <IconComponent className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    <div className="w-8 h-8 rounded-lg bg-muted border border-border flex items-center justify-center text-primary shrink-0">
+                      <IconComponent className="h-4 w-4" />
                     </div>
-                    <h4 className="text-base font-bold text-zinc-900 dark:text-white">
+                    <h4 className="text-base font-bold text-foreground">
                       {currentSystem.title}
                     </h4>
                   </div>
-                  <span className="self-start sm:self-auto text-[10px] font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-zinc-300/70 dark:border-white/10">
+                  <span className="self-start sm:self-auto text-[11px] font-medium px-2.5 py-1 rounded-md bg-muted text-muted-foreground border border-border">
                     {currentSystem.metricBadge}
                   </span>
                 </div>
 
-                <div className="space-y-4 font-sans text-xs sm:text-sm">
+                <div className="space-y-4 text-xs sm:text-sm">
                   {/* Problem */}
                   <div className="flex items-start gap-3">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 shrink-0 mt-0.5">
-                      PROBLEM
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-muted text-foreground/80 border border-border shrink-0 mt-0.5">
+                      Problem
                     </span>
-                    <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed">
                       {currentSystem.problem}
                     </p>
                   </div>
 
                   {/* Architecture & Implementation Highlights */}
                   <div className="flex items-start gap-3">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0 mt-0.5">
-                      ARCHITECTURE
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 shrink-0 mt-0.5">
+                      Architecture
                     </span>
                     <div className="space-y-1.5 flex-1">
                       {currentSystem.architecture.map((point, pIdx) => (
-                        <div key={pIdx} className="flex items-start gap-2 text-zinc-800 dark:text-zinc-200">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                        <div key={pIdx} className="flex items-start gap-2 text-foreground/90">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{point}</span>
                         </div>
                       ))}
@@ -231,17 +228,17 @@ export function Experience() {
 
                   {/* Impact */}
                   <div className="flex items-start gap-3">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0 mt-0.5">
-                      IMPACT
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-muted text-foreground border border-border shrink-0 mt-0.5">
+                      Impact
                     </span>
-                    <p className="text-emerald-700 dark:text-zinc-300 leading-relaxed font-medium">
+                    <p className="text-foreground leading-relaxed font-medium">
                       {currentSystem.impact}
                     </p>
                   </div>
                 </div>
 
                 {/* Tech Stack */}
-                <div className="pt-4 border-t border-zinc-200 dark:border-white/[0.06] flex flex-wrap items-center gap-1.5">
+                <div className="pt-4 border-t border-border flex flex-wrap items-center gap-1.5">
                   {currentSystem.tech.map((t, tIdx) => (
                     <span key={tIdx} className="tech-chip text-[11px]">
                       {t}
@@ -253,33 +250,33 @@ export function Experience() {
           </div>
 
           {/* Secondary Experience: MSsquare Technologies */}
-          <div className="bg-white dark:bg-[#0D111A] rounded-2xl border border-zinc-200 dark:border-white/[0.08] p-6 sm:p-8 hover:border-zinc-300 dark:hover:border-white/20 transition-colors shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-white/[0.06]">
+          <div className="bg-card rounded-2xl border border-border p-6 sm:p-8 hover:border-foreground/20 transition-colors shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
               <div className="flex items-start gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-white/[0.05] border border-zinc-200 dark:border-white/10 flex items-center justify-center font-mono font-bold text-zinc-900 dark:text-white text-base shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-muted border border-border flex items-center justify-center font-bold text-foreground text-base shrink-0">
                   M
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-white tracking-tight">
+                    <h3 className="text-lg font-bold text-foreground tracking-tight">
                       MSsquare Technologies
                     </h3>
-                    <span className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-white/[0.06] text-[10px] font-mono">
+                    <span className="px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border text-[11px]">
                       Completed
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  <p className="text-xs font-medium text-muted-foreground">
                     Business Growth Analyst
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:items-end text-xs font-mono text-zinc-500 dark:text-zinc-400 gap-1 self-start sm:self-auto">
-                <span className="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-                  <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+              <div className="flex flex-col sm:items-end text-xs text-muted-foreground gap-1 self-start sm:self-auto">
+                <span className="flex items-center gap-1.5 text-foreground/85">
+                  <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                   Nov 2024 – Jan 2025
                 </span>
-                <span className="flex items-center gap-1.5 text-zinc-500">
+                <span className="flex items-center gap-1.5 text-muted-foreground">
                   <MapPin className="h-3.5 w-3.5" />
                   Bengaluru, India
                 </span>
@@ -288,28 +285,28 @@ export function Experience() {
 
             <div className="pt-4 space-y-2.5 text-xs sm:text-sm">
               <div className="flex items-start gap-2.5">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 shrink-0 mt-0.5">
-                  PROBLEM
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-muted text-foreground/80 border border-border shrink-0 mt-0.5">
+                  Problem
                 </span>
-                <p className="text-zinc-600 dark:text-zinc-400">
+                <p className="text-muted-foreground">
                   Disjointed tracking of lead conversion progression and sales funnel operational visibility.
                 </p>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0 mt-0.5">
-                  BUILT
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 shrink-0 mt-0.5">
+                  Built
                 </span>
-                <p className="text-zinc-800 dark:text-zinc-200 font-medium">
+                <p className="text-foreground/90 font-medium">
                   Structured data reporting workflows and operational dashboards to track conversion stages and eliminate process bottlenecks.
                 </p>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0 mt-0.5">
-                  IMPACT
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-muted text-foreground border border-border shrink-0 mt-0.5">
+                  Impact
                 </span>
-                <p className="text-zinc-700 dark:text-zinc-300">
+                <p className="text-foreground/85">
                   Delivered actionable funnel visibility for business growth and operational decision-making.
                 </p>
               </div>
